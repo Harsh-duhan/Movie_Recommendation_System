@@ -72,6 +72,9 @@ The application includes:
                  │                           │
                  ▼                           ▼
           Movie CSV Data                 Groq LLM
+                                              │
+                                              ▼
+                                        Tavily Search
 ```
 
 ## API Endpoints
@@ -134,13 +137,14 @@ when the application is running.
 | Recommendation   | Content-Based Similarity     |
 | AI Agent         | LangChain                    |
 | LLM Provider     | Groq                         |
+| Web Search       | LangChain Tavily             |
 | Frontend         | HTML, CSS, JavaScript        |
 | Data             | Movie & Credits CSV datasets |
 | Server           | Uvicorn                      |
 | Containerization | Docker                       |
 | Deployment       | Render / Vercel              |
 
-The current dependency configuration includes FastAPI, Uvicorn, Pandas, NumPy, python-dotenv, LangChain, and LangChain-Groq.
+The current dependency configuration includes FastAPI, Uvicorn, Pandas, NumPy, python-dotenv, LangChain, LangChain-Groq, and LangChain-Tavily.
 
 ## Project Structure
 
@@ -208,9 +212,10 @@ Create a `.env` file in the project root:
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-120b
+TAVILY_API_KEY=your_tavily_api_key
 ```
 
-`GROQ_API_KEY` is required for the AI movie agent.
+`GROQ_API_KEY` is required for the AI movie agent. `TAVILY_API_KEY` enables live web search for current movie and web-series releases.
 
 Never commit your API key to GitHub.
 
@@ -254,6 +259,7 @@ The Docker configuration installs the application dependencies, copies the FastA
 | -------------- | ---------------- | ---------------------------- |
 | `GROQ_API_KEY` | Yes for AI Agent | API key for Groq             |
 | `GROQ_MODEL`   | Optional         | Groq model used by the agent |
+| `TAVILY_API_KEY` | Optional       | Enables live movie and series release search |
 
 Default model:
 
@@ -269,9 +275,9 @@ The application:
 
 1. Loads environment variables using `python-dotenv`.
 2. Initializes a LangChain chat model through Groq.
-3. Applies a movie-focused system prompt.
-4. Maintains conversational messages during the running application.
-5. Sends the user's question to the configured LLM.
+3. Adds Tavily web search when `TAVILY_API_KEY` is configured.
+4. Applies a movie-focused system prompt and maintains conversational messages during the running application.
+5. Lets the agent search current sources for the latest movie and web-series releases.
 6. Returns the generated answer through the FastAPI `/api/agent/chat` endpoint.
 
 The FastAPI application connects the frontend agent widget to this endpoint.
@@ -285,6 +291,7 @@ For deployments using the AI agent, configure:
 ```text
 GROQ_API_KEY
 GROQ_MODEL
+TAVILY_API_KEY
 ```
 
 as environment variables on the deployment platform.
