@@ -277,8 +277,8 @@ The application:
 2. Initializes a LangChain chat model through Groq.
 3. Adds Tavily web search when `TAVILY_API_KEY` is configured.
 4. Applies a movie-focused system prompt and maintains conversational messages during the running application.
-5. Lets the agent search current sources for the latest movie and web-series releases.
-6. Returns the generated answer through the FastAPI `/api/agent/chat` endpoint.
+5. Searches current sources for release queries and presents concise movie/series summaries without raw URLs or search metadata.
+6. Returns the cleaned answer through the FastAPI `/api/agent/chat` endpoint.
 
 The FastAPI application connects the frontend agent widget to this endpoint.
 

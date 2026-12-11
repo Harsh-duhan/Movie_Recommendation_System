@@ -424,10 +424,13 @@ input:disabled {
 
 .agent-bubble {
   max-width: 88%;
+  min-width: 0;
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 14px;
   line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .agent-bubble-assistant {
